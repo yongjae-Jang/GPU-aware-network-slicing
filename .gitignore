@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+/logs/
+/runs/
+compute_state.json
+compute_state.json.*.tmp

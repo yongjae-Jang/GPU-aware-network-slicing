@@ -1,0 +1,42 @@
+{
+  "schema": "ppo20-unified-fixedcontract-residual-v1",
+  "input_dim": 20,
+  "model_ids": [
+    "26n",
+    "26s",
+    "26m",
+    "26l",
+    "26x"
+  ],
+  "model_code_scale": 4,
+  "sm_scale": 80,
+  "total_ul_prbs": 273,
+  "min_slice_prbs": 5,
+  "borrow_unused_prbs": false,
+  "control_interval_ms": 100,
+  "ensemble_size": 3,
+  "seeds": [
+    351,
+    352,
+    353
+  ],
+  "actor_sha256": "570d181d3d55b83ea9813345275a59c5d7220f9160ddbe48c03feb7d46fc1041",
+  "selected_training": "transition_recovery_20261110",
+  "actor_architecture": "frozen28feature backbone+264logit residual;3seed ensemble;VA5..268,NV273-VA",
+  "input_normalization": "radio v/(scale+abs(v)); service budgets/273; model_index/4; SM/80; peractor fixed training normalization buffers then clip[-10,10]",
+  "compute_contract": "atomic model_id,allocated_sm,timestamp_ms; timestamp metadata is not NN input; single service-level model condition",
+  "compute_max_age_ms": 2000,
+  "radio_max_age_ms": 200,
+  "simulation_only": true,
+  "rf_validated": false,
+  "source_checkpoints": [
+    "seed_351_dim_20/actor.pt",
+    "seed_352_dim_20/actor.pt",
+    "seed_353_dim_20/actor.pt"
+  ],
+  "effective_input_dim": 20,
+  "training_note": "same physical environment, branch score, targets and auxiliary fine-tuning for Basic18/SM20; 3500+1500+2500 updates; last stage chooses smallest active budget within 0.1 score and 0.005 latency satisfaction of best branch; frozen paired PPO backbone; no hidden mode input",
+  "selection": "simulation candidate; no live deployment",
+  "previous_compatible_package": "testbed_inference_only_20261108",
+  "sm_runtime_sha256": "52408352d545d6a0f063f88fc8fca57fd22431651505ba9623b39be651c6d1f7"
+}
